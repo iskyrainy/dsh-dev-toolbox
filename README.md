@@ -2,6 +2,8 @@
 
 一个面向 DeepSeek Harness Web 的本地页面插件。在侧栏点击 **开发工具箱**，即可在当前页面中完成常见的格式转换、编码、生成、正则测试和文本对比，无需切换到外部网站。
 
+源码仓库：[github.com/iskyrainy/dsh-dev-toolbox](https://github.com/iskyrainy/dsh-dev-toolbox)。
+
 ## 功能
 
 - **JSON 工具**：解析、校验、格式化（2 空格、4 空格或 Tab）、压缩、键排序、语法高亮和可折叠树形视图。无效 JSON 会显示解析器信息和可用的行列位置。
@@ -34,7 +36,7 @@
 
 ## 安装与开发
 
-在 DeepSeek Harness 的 **插件 → 添加插件**（Plugins → Add plugin）中选择本目录即可安装和启用。也可以在开发时使用 DSH 的插件管理工具安装本地目录。
+发布包名为 `dsh-dev-toolbox`，兼容范围为 DSH `0.3.0-rc.3` 及以上、`0.4.0` 之前（见 `engines.dsh`）。在 Open Plugin Market 收录后，可在 **插件 → 发现** 中添加索引源 `https://dshopen.org/index.json`，搜索 **Developer toolbox** 安装；本地开发时可在 **插件 → 添加插件** 中选择本目录，或使用 DSH 的插件管理工具安装本地目录。已在 DSH 0.3.0-rc.3 / Web / Linux / Node 24 上验证。
 
 本地构建和检查（建议使用 DSH 自带的 Node.js，已在 Node 24 上验证）：
 
@@ -56,6 +58,8 @@ npm run check     # 检查清单、语言元数据、图标、构建产物与槽
 # Developer toolbox
 
 A local page plugin for DeepSeek Harness Web. Open **Developer toolbox** from the sidebar to parse and format JSON, convert timestamps, render Mermaid diagrams, encode data, hash text, generate UUIDs and random strings, test regular expressions, and compare texts without leaving the page.
+
+Source: [github.com/iskyrainy/dsh-dev-toolbox](https://github.com/iskyrainy/dsh-dev-toolbox).
 
 ## Features
 
@@ -89,7 +93,7 @@ A local page plugin for DeepSeek Harness Web. Open **Developer toolbox** from th
 
 ## Install and development
 
-Use **Plugins → Add plugin** in DeepSeek Harness and choose this directory, or install the local directory with the DSH plugin tools during development.
+The published package name is `dsh-dev-toolbox`; the compatible DSH range is `0.3.0-rc.3` and later, before `0.4.0` (see `engines.dsh`). Once listed in Open Plugin Market, open **Plugins → Discover**, add the index source `https://dshopen.org/index.json`, and install **Developer toolbox**. For local development, choose this directory in **Plugins → Add plugin**, or install the local directory with the DSH plugin tools. Verified on DSH 0.3.0-rc.3 / Web / Linux / Node 24.
 
 Build and check locally (Node from the DSH runtime is recommended; verified on Node 24):
 
