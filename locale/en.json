@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Developer toolbox",
+    "description": "Open Developer toolbox from the sidebar to use JSON parsing, formatting, and tree view; two-way Unix timestamp conversion; live Mermaid rendering with SVG/PNG export; Base64/URL codecs; SHA hashing; UUID and random-string generation; regex testing; and text diff. Everything runs locally in the browser and inputs are never sent to a server; tool inputs and preferences are saved in this browser's local storage. Mermaid is bundled with the plugin and PNG export relies on browser Canvas."
+  }
+}

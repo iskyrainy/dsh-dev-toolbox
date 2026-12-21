@@ -1,0 +1,3 @@
+- insert:
+    - id: dev-toolbox
+      name: '@local/dsh-dev-toolbox'

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <path d="M13.5 13V10.3C13.5 9.03 14.53 8 15.8 8H20.2C21.47 8 22.5 9.03 22.5 10.3V13" stroke="#4B66EF" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="6" y="12" width="24" height="17" rx="4.2" fill="url(#dtb-toolbox-body)"/>
+  <path d="M11.7 18.4L15.5 21.5L11.7 24.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.8 24.6H23.2" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="dtb-toolbox-body" x1="18" y1="12" x2="18" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DA5FF"/>
+      <stop offset="1" stop-color="#4561EE"/>
+    </linearGradient>
+  </defs>
+</svg>
