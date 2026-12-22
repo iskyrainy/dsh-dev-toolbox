@@ -1,6 +1,6 @@
 {
-  "name": "dsh-dev-toolbox",
-  "version": "1.0.0",
+  "name": "@iskyrainy/dsh-dev-toolbox",
+  "version": "1.0.1",
   "description": "Offline developer toolbox page for DeepSeek Harness: JSON, timestamps, Mermaid diagrams and more.",
   "license": "MIT",
   "author": "iskyrainy",
@@ -49,6 +49,9 @@
   },
   "engines": {
     "dsh": ">=0.3.0-rc.3 <0.4.0-0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
     "diff": "9.0.0",

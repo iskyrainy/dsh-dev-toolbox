@@ -22,10 +22,11 @@ const exists = async (relative) => {
 }
 
 const pkg = JSON.parse(await read('package.json'))
-assert.equal(pkg.name, 'dsh-dev-toolbox')
+assert.equal(pkg.name, '@iskyrainy/dsh-dev-toolbox')
 assert.equal(pkg.private, undefined)
 assert.equal(pkg.repository?.url, 'git+https://github.com/iskyrainy/dsh-dev-toolbox.git')
 assert.equal(typeof pkg.engines?.dsh, 'string')
+assert.equal(pkg.publishConfig?.access, 'public')
 assert.equal(pkg.type, 'module')
 assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml')
 assert.equal(pkg.dsh?.client?.platform, 'web')

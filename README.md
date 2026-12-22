@@ -36,7 +36,7 @@
 
 ## 安装与开发
 
-发布包名为 `dsh-dev-toolbox`，兼容范围为 DSH `0.3.0-rc.3` 及以上、`0.4.0` 之前（见 `engines.dsh`）。在 Open Plugin Market 收录后，可在 **插件 → 发现** 中添加索引源 `https://dshopen.org/index.json`，搜索 **Developer toolbox** 安装；本地开发时可在 **插件 → 添加插件** 中选择本目录，或使用 DSH 的插件管理工具安装本地目录。已在 DSH 0.3.0-rc.3 / Web / Linux / Node 24 上验证。
+npm 包名为 `@iskyrainy/dsh-dev-toolbox`，兼容范围为 DSH `0.3.0-rc.3` 及以上、`0.4.0` 之前（见 `engines.dsh`）。在 Open Plugin Market 收录后，可在 **插件 → 发现** 中添加索引源 `https://dshopen.org/index.json`，搜索 **Developer toolbox** 安装；本地开发时可在 **插件 → 添加插件** 中选择本目录，或使用 DSH 的插件管理工具安装本地目录。已在 DSH 0.3.0-rc.3 / Web / Linux / Node 24 上验证。
 
 本地构建和检查（建议使用 DSH 自带的 Node.js，已在 Node 24 上验证）：
 
@@ -93,7 +93,7 @@ Source: [github.com/iskyrainy/dsh-dev-toolbox](https://github.com/iskyrainy/dsh-
 
 ## Install and development
 
-The published package name is `dsh-dev-toolbox`; the compatible DSH range is `0.3.0-rc.3` and later, before `0.4.0` (see `engines.dsh`). Once listed in Open Plugin Market, open **Plugins → Discover**, add the index source `https://dshopen.org/index.json`, and install **Developer toolbox**. For local development, choose this directory in **Plugins → Add plugin**, or install the local directory with the DSH plugin tools. Verified on DSH 0.3.0-rc.3 / Web / Linux / Node 24.
+The npm package name is `@iskyrainy/dsh-dev-toolbox`; the compatible DSH range is `0.3.0-rc.3` and later, before `0.4.0` (see `engines.dsh`). Once listed in Open Plugin Market, open **Plugins → Discover**, add the index source `https://dshopen.org/index.json`, and install **Developer toolbox**. For local development, choose this directory in **Plugins → Add plugin**, or install the local directory with the DSH plugin tools. Verified on DSH 0.3.0-rc.3 / Web / Linux / Node 24.
 
 Build and check locally (Node from the DSH runtime is recommended; verified on Node 24):
 
