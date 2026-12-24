@@ -1,4 +1,4 @@
-/** UUID and cryptographically secure random string helpers. */
+/** UUID format, database binary, and cryptographically secure random string helpers. */
 
 export class UuidError extends Error {
   constructor(code) {
@@ -12,6 +12,8 @@ const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const LOWER = 'abcdefghijklmnopqrstuvwxyz'
 const DIGITS = '0123456789'
 const SYMBOLS = '!@#$%^&*()-_=+[]{};:,.?/'
+const UUID_DASHED = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+const UUID_COMPACT = /^[0-9a-f]{32}$/
 
 function cryptoSource() {
   const source = globalThis.crypto
@@ -30,9 +32,74 @@ export function randomBytes(length) {
   return bytes
 }
 
+function dashedUuid(hex) {
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
 function formatUuid(bytes) {
   const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+  return dashedUuid(hex)
+}
+
+function normalizeUuidHex(value) {
+  if (typeof value !== 'string') throw new UuidError('invalidUuid')
+  let text = value.trim()
+  if (text.startsWith('{') && text.endsWith('}')) text = text.slice(1, -1).trim()
+  text = text.toLowerCase()
+  if (UUID_DASHED.test(text)) return text.replaceAll('-', '')
+  if (UUID_COMPACT.test(text)) return text
+  throw new UuidError('invalidUuid')
+}
+
+function normalizeBinaryHex(value) {
+  if (typeof value !== 'string') throw new UuidError('invalidBinary')
+  let text = value.trim()
+  if (text.startsWith('{') && text.endsWith('}')) text = text.slice(1, -1).trim()
+  const sqlLiteral = /^x'(.*)'$/i.exec(text)
+  if (sqlLiteral) text = sqlLiteral[1].trim()
+  else if (text.startsWith('\\x') || text.startsWith('\\X')) text = text.slice(2)
+  // Accept a single prefix as well as byte-prefixed hex such as `0x55,0x0e,...`.
+  text = text.replace(/0x/gi, '')
+  if (/[^0-9a-f\s:,\-_]/i.test(text)) throw new UuidError('invalidBinary')
+  const hex = text.replace(/[\s:,\-_]+/g, '').toLowerCase()
+  if (!UUID_COMPACT.test(hex)) throw new UuidError('invalidBinary')
+  return hex
+}
+
+/** Return a canonical lowercase 8-4-4-4-12 UUID from dashed or compact text. */
+export function uuidToDashed(value) {
+  return dashedUuid(normalizeUuidHex(value))
+}
+
+/** Return the 32 lowercase hex digits of a dashed or compact UUID. */
+export function uuidToCompact(value) {
+  return normalizeUuidHex(value)
+}
+
+/** Format a UUID as a 16-byte database hex literal in UUID byte order (big-endian). */
+export function uuidToDatabaseBinary(value) {
+  return `0x${normalizeUuidHex(value)}`
+}
+
+/** Convert a 16-byte database binary hex value to a canonical lowercase UUID. */
+export function databaseBinaryToUuid(value) {
+  return dashedUuid(normalizeBinaryHex(value))
+}
+
+/** Accept a UUID or a database binary literal and return the UUID and binary forms. */
+export function convertUuidBinary(value) {
+  let hex
+  try {
+    hex = normalizeUuidHex(value)
+  } catch (error) {
+    if (!(error instanceof UuidError) || error.code !== 'invalidUuid') throw error
+    hex = normalizeBinaryHex(value)
+  }
+  return {
+    uuid: dashedUuid(hex),
+    compact: hex,
+    binary: `0x${hex}`,
+  }
 }
 
 /** Generate a version 4 (random) UUID. */

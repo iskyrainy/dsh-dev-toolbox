@@ -11,7 +11,7 @@
 - **Mermaid 图表**：内置 Mermaid 11.17.2，代码变化后自动解析和渲染；支持缩放、复制源码，以及导出 SVG 或 PNG。
 - **编解码**：Base64（含 UTF-8 与 URL 安全模式）和 URL 编解码（组件或完整 URL）。
 - **哈希**：通过 Web Crypto 计算 SHA-1、SHA-256、SHA-384 或 SHA-512 摘要。
-- **UUID 与随机**：批量生成 UUID v4（随机）或 v7（时间有序），以及基于加密安全随机源的随机字符串。
+- **UUID 与随机**：批量生成 UUID v4（随机）或 v7（时间有序）；在带 `-` 与不带 `-` 的 UUID 之间互转；在 UUID 与数据库二进制（16 字节、`0x` 十六进制，按 UUID 字节顺序/大端，支持常见分隔符）之间互转；以及基于加密安全随机源的随机字符串。
 - **正则测试**：实时测试 JavaScript RegExp，高亮匹配并列出位置与分组，支持 `g`、`i`、`m`、`s`、`u` 标志。
 - **文本对比**：逐行并排比较两段文本，统计新增和删除的行。
 
@@ -68,7 +68,7 @@ Source: [github.com/iskyrainy/dsh-dev-toolbox](https://github.com/iskyrainy/dsh-
 - **Mermaid diagrams**: Mermaid 11.17.2 is bundled; source changes render automatically. Zoom, copy source, and export SVG or PNG.
 - **Encode & decode**: Base64 (UTF-8 and URL-safe) and URL encoding/decoding (component or full URL).
 - **Hash**: SHA-1, SHA-256, SHA-384, and SHA-512 through Web Crypto.
-- **UUID & random**: UUID v4 (random) and v7 (time-ordered) in batches, plus random strings from a cryptographically secure source.
+- **UUID & random**: UUID v4 (random) and v7 (time-ordered) in batches; conversion between dashed and compact UUIDs; conversion between UUIDs and 16-byte database binary (represented as `0x` hex in UUID byte order, big-endian, accepting common separators); plus random strings from a cryptographically secure source.
 - **Regex tester**: test JavaScript RegExp live, highlight matches, and list positions and groups with `g`, `i`, `m`, `s`, and `u` flags.
 - **Text diff**: compare two texts line by line with a side-by-side view and added/removed counts.
 

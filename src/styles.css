@@ -1676,6 +1676,41 @@
   overflow-wrap: anywhere;
 }
 
+.dtb-uuidInput {
+  font-family: var(--dtb-mono);
+  font-size: 12px;
+}
+
+.dtb-uuidConvertList {
+  margin-top: 0;
+}
+
+.dtb-uuidConvertItem {
+  align-items: flex-start;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.dtb-uuidConvertLabel {
+  flex: 0 0 88px;
+  color: var(--dtb-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.dtb-uuidConvertValue {
+  font-size: 11.5px;
+}
+
+.dtb-uuidConvertOut {
+  margin-top: 10px;
+}
+
+.dtb-card > .dtb-uuidConvertHint {
+  margin-top: 8px;
+}
+
 .dtb-rangeRow {
   flex-wrap: nowrap;
 }
