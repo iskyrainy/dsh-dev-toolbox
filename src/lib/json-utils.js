@@ -63,6 +63,14 @@ export function stringifyJson(value, { minify = false, indent = '  ', sortKeys =
   return serializeSorted(value, indent, 0, !minify)
 }
 
+/**
+ * Serialize a JSON value to minified text and then escape it as a JSON string
+ * literal with outer quotes, suitable for embedding in source code or config.
+ */
+export function minifyEscapedJson(value, { sortKeys = false } = {}) {
+  return JSON.stringify(stringifyJson(value, { minify: true, sortKeys }))
+}
+
 /** Count nodes and maximum nesting depth without recursion. */
 export function countJson(value) {
   let nodes = 0

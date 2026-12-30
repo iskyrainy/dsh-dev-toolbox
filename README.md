@@ -6,7 +6,7 @@
 
 ## 功能
 
-- **JSON 工具**：解析、校验、格式化（2 空格、4 空格或 Tab）、压缩、键排序、语法高亮和可折叠树形视图。无效 JSON 会显示解析器信息和可用的行列位置。
+- **JSON 工具**：解析、校验、格式化（2 空格、4 空格或 Tab）、压缩、压缩并转义（带外层引号的单行 JSON 字符串）、键排序、语法高亮和可折叠树形视图。无效 JSON 会显示解析器信息和可用的行列位置。
 - **时间戳工具**：实时显示秒级/毫秒级时间戳；在时间戳与本地或 UTC 日期时间之间双向转换，支持自动识别单位、ISO 8601 和相对时间。
 - **Mermaid 图表**：内置 Mermaid 11.17.2，代码变化后自动解析和渲染；支持缩放、复制源码，以及导出 SVG 或 PNG。
 - **编解码**：Base64（含 UTF-8 与 URL 安全模式）和 URL 编解码（组件或完整 URL）。
@@ -63,7 +63,7 @@ Source: [github.com/iskyrainy/dsh-dev-toolbox](https://github.com/iskyrainy/dsh-
 
 ## Features
 
-- **JSON tools**: parse, validate, format (2 spaces, 4 spaces, or Tab), minify, sort keys, syntax-highlight, and inspect a collapsible tree. Invalid JSON reports the parser message plus line and column when available.
+- **JSON tools**: parse, validate, format (2 spaces, 4 spaces, or Tab), minify, minify and escape (a single-line quoted JSON string), sort keys, syntax-highlight, and inspect a collapsible tree. Invalid JSON reports the parser message plus line and column when available.
 - **Timestamp tools**: live seconds and milliseconds; two-way conversion between timestamps and local or UTC date-times; auto unit detection, ISO 8601, and relative time.
 - **Mermaid diagrams**: Mermaid 11.17.2 is bundled; source changes render automatically. Zoom, copy source, and export SVG or PNG.
 - **Encode & decode**: Base64 (UTF-8 and URL-safe) and URL encoding/decoding (component or full URL).

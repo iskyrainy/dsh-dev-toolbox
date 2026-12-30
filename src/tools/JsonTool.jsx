@@ -1,8 +1,8 @@
-/** JSON parsing, formatting, minifying, and tree inspection. */
+/** JSON parsing, formatting, minifying, escaping, and tree inspection. */
 
 import { usePersistentState } from '../hooks.js'
 import {
-  parseJson, stringifyJson, countJson, byteLength, tokenizeJson,
+  parseJson, stringifyJson, countJson, byteLength, tokenizeJson, minifyEscapedJson,
 } from '../lib/json-utils.js'
 import {
   Button, Checkbox, CopyButton, EmptyState, ErrorNotice, Pane, Pill, Segmented, Select, Textarea, Toolbar, ToolbarGroup, ToolHeader,
@@ -164,7 +164,10 @@ export default function JsonTool({ t, notify, download }) {
     if (!parsed.ok) return { text: '', error: '' }
     const spaces = indent === 'tab' ? '\t' : indent === '4' ? '    ' : '  '
     try {
-      return { text: stringifyJson(root, { minify: mode === 'min', indent: spaces, sortKeys }), error: '' }
+      const text = mode === 'escape'
+        ? minifyEscapedJson(root, { sortKeys })
+        : stringifyJson(root, { minify: mode === 'min', indent: spaces, sortKeys })
+      return { text, error: '' }
     } catch (error) {
       return { text: '', error: error instanceof Error ? error.message : String(error) }
     }
@@ -259,6 +262,7 @@ export default function JsonTool({ t, notify, download }) {
             options={[
               { value: 'pretty', label: t('json.mode.pretty') },
               { value: 'min', label: t('json.mode.minified') },
+              { value: 'escape', label: t('json.mode.escaped') },
             ]}
           />
         </ToolbarGroup>
@@ -267,7 +271,7 @@ export default function JsonTool({ t, notify, download }) {
           <Select
             label={t('common.indent')}
             value={indent}
-            disabled={mode === 'min'}
+            disabled={mode !== 'pretty'}
             onChange={(event) => setIndent(event.target.value)}
           >
             <option value="2">{t('common.twoSpaces')}</option>
@@ -278,6 +282,9 @@ export default function JsonTool({ t, notify, download }) {
         </ToolbarGroup>
       </Toolbar>
       {parsed.ok && view === 'tree' ? <p className="dtb-hint dtb-toolbarHint">{t('json.treeHint')}</p> : null}
+      {parsed.ok && view === 'text' && mode === 'escape' ? (
+        <p className="dtb-hint dtb-toolbarHint">{t('json.escapeHint')}</p>
+      ) : null}
       <div className="dtb-split">
         <Pane
           label={t('json.inputLabel')}

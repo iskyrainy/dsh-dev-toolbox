@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  byteLength, countJson, locateJsonError, parseJson, stringifyJson, tokenizeJson,
+  byteLength, countJson, locateJsonError, minifyEscapedJson, parseJson, stringifyJson, tokenizeJson,
 } from '../src/lib/json-utils.js'
 
 test('parseJson parses valid JSON of every root type', () => {
@@ -39,6 +39,32 @@ test('stringifyJson leaves the input value untouched when sorting', () => {
   const value = { b: 1, a: 2 }
   stringifyJson(value, { sortKeys: true })
   assert.deepEqual(Object.keys(value), ['b', 'a'])
+})
+
+test('minifyEscapedJson produces a quoted, escaped single-line JSON string', () => {
+  assert.equal(
+    minifyEscapedJson({ a: 1, b: [true, null] }),
+    '"{\\"a\\":1,\\"b\\":[true,null]}"',
+  )
+  const value = {
+    message: 'a "quote"\nand a \\ backslash',
+    items: ['开发', '工具'],
+  }
+  const minified = stringifyJson(value, { minify: true })
+  const escaped = minifyEscapedJson(value)
+  assert.equal(escaped, JSON.stringify(minified))
+  assert.equal(escaped.includes('\n'), false)
+  assert.equal(JSON.parse(escaped), minified)
+  assert.deepEqual(JSON.parse(JSON.parse(escaped)), value)
+  assert.match(escaped, /^".*"$/)
+})
+
+test('minifyEscapedJson honors key sorting', () => {
+  assert.equal(
+    minifyEscapedJson({ b: 1, a: { d: 2, c: 3 } }, { sortKeys: true }),
+    '"{\\"a\\":{\\"c\\":3,\\"d\\":2},\\"b\\":1}"',
+  )
+  assert.equal(minifyEscapedJson(null), '"null"')
 })
 
 test('stringifyJson sorted mode keeps prototype and integer-like keys', () => {
